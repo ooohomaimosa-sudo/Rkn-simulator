@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>РКН: Центр управления — симулятор</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🛡️</div><div><h1>Центр управления сетью</h1><small>Игровой симулятор надзорного ведомства</small></div></div>
+ <div class="stats">
+  <div class="stat"><small>Бюджет</small><b id="money">₽ 2 500 000</b></div>
+  <div class="stat"><small>Доход / день</small><b id="income">₽ 85 000</b></div>
+  <div class="stat"><small>Сайтов закрыто</small><b id="blockedCount">0</b></div>
+  <div class="stat"><small>День игры</small><b id="day">1</b></div>
+ </div>
+</header>
+<main>
+ <div class="notice">Это вымышленная экономическая игра. Встроенный браузер не подключается к интернету, не проверяет реальные сайты и не блокирует доступ к ним на устройстве — все домены, проверки и блокировки существуют только внутри игры.</div>
+ <nav class="tabs">
+  <button class="tab active" data-page="office">📊 Обзор</button><button class="tab" data-page="browser">🌐 Браузер</button><button class="tab" data-page="staff">👷 Сотрудники</button><button class="tab" data-page="servers">🖥️ Инфраструктура</button><button class="tab" data-page="orders">📋 Задания</button>
+ </nav>
+ <section id="office" class="page active">
+  <div class="grid">
+   <div class="card span-8"><h2>Сводка ведомства</h2><div class="grid">
+    <div class="span-4"><small class="muted">Репутация</small><div class="big" id="rep">50 / 100</div><div class="meter"><i id="repBar" style="width:50%"></i></div></div>
+    <div class="span-4"><small class="muted">Мощность сети</small><div class="big" id="capacity">100</div><small class="muted">условных единиц</small></div>
+    <div class="span-4"><small class="muted">Активные сотрудники</small><div class="big" id="staffCount">0</div><small class="muted">автоматизируют рутину</small></div>
+   </div><div class="item"><div><b>Ежедневное финансирование</b><small>Базовая выплата из игрового бюджета</small></div><strong id="baseIncome">₽ 85 000</strong></div><div class="item"><div><b>Расходы на содержание</b><small>Сотрудники, электричество и серверы</small></div><strong id="expenses">₽ 0</strong></div><div class="item"><div><b>Чистый результат за день</b><small>Начисляется при переходе к следующему дню</small></div><strong id="net">₽ 85 000</strong></div><button class="gold" onclick="nextDay()">Завершить день →</button></div>
+   <div class="card span-4"><h2>Быстрые действия</h2><p class="muted">Проверь домен во встроенном браузере или расширь инфраструктуру.</p><button class="success" style="width:100%;margin:4px 0" onclick="showPage('browser')">Открыть браузер</button><button class="secondary" style="width:100%;margin:4px 0" onclick="showPage('servers')">Улучшить серверы</button><button class="secondary" style="width:100%;margin:4px 0" onclick="showPage('staff')">Нанять сотрудников</button></div>
+   <div class="card span-12"><h2>Последние события</h2><div class="log" id="log"></div></div>
+  </div>
+ </section>
+ <section id="browser" class="page">
+  <div class="grid">
+   <div class="card span-6"><h2>Встроенный игровой браузер</h2><p class="muted">Введи домен или URL. Игра определит условную юрисдикцию по доменной зоне и демонстрационному списку.</p><div class="row"><input id="urlInput" placeholder="например: example.com" value="example.com"><button onclick="openSite()">Перейти</button></div><div id="classify" style="margin-top:13px" class="muted">Ожидание адреса…</div><div id="browserButtons" class="browser-actions"></div><p class="muted" style="font-size:12px">Проверка учебная и приблизительная: доменная зона сама по себе не доказывает, где находится владелец или сервер сайта.</p></div>
+   <div class="card span-6"><h2>Окно просмотра</h2><div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="address" id="addressBar">about:blank</div></div><div class="browser-body" id="browserBody"><div style="text-align:center;padding:35px 0"><div style="font-size:35px">🌍</div><b>Игровой браузер готов</b><p>Введи адрес сайта слева.</p></div></div></div></div>
+  </div>
+ </section>
+ <section id="staff" class="page"><div class="grid">
+  <div class="card span-6"><h2>Отделы и сотрудники</h2><p class="muted">Сотрудники автоматически обрабатывают небольшие игровые заявки каждый день. Скорость зависит от мощности сети.</p><div id="staffList"></div></div>
+  <div class="card span-6"><h2>Найм</h2><div class="item"><div><b>Младший специалист</b><small>Обрабатывает до 2 небольших заявок в день · содержание ₽ 8 000/день</small></div><button onclick="hire('junior')">Нанять · ₽ 35 000</button></div><div class="item"><div><b>Сетевой инженер</b><small>+15 к мощности сети · содержание ₽ 12 000/день</small></div><button onclick="hire('engineer')">Нанять · ₽ 90 000</button></div><div class="item"><div><b>Руководитель отдела</b><small>+5 к репутации и +1 заявка в день · ₽ 18 000/день</small></div><button onclick="hire('manager')">Нанять · ₽ 150 000</button></div></div>
+ </div></section>
+ <section id="servers" class="page"><div class="grid">
+  <div class="card span-6"><h2>Серверная инфраструктура</h2><div class="item"><div><b>Вычислительные узлы</b><small id="serverDesc">Базовый серверный кластер</small></div><b id="serverLevel">Уровень 1</b></div><div class="big" id="serverPower">100</div><small class="muted">Единиц вычислительной мощности</small><div class="meter"><i id="powerBar" style="width:20%"></i></div><button onclick="upgradeServer()">Улучшить кластер · <span id="serverCost">₽ 180 000</span></button></div>
+  <div class="card span-6"><h2>Финансовая модель</h2><p class="muted">Содержание инфраструктуры растёт с каждым уровнем. Более мощная сеть помогает сотрудникам выполнять больше игровых заявок.</p><div class="item"><span>Электроэнергия и охлаждение</span><b id="electricity">₽ 5 000/день</b></div><div class="item"><span>Амортизация</span><b id="depreciation">₽ 2 000/день</b></div><div class="item"><span>Стоимость следующего уровня</span><b id="nextCost">₽ 180 000</b></div></div>
+ </div></section>
+ <section id="orders" class="page"><div class="grid">
+  <div class="card span-8"><h2>Игровые заявки</h2><p class="muted">Выполняй заявки, чтобы получать премии и повышать репутацию. Это абстрактные задания внутри симулятора.</p><div id="orderList"></div></div>
+  <div class="card span-4"><h2>Крупное решение</h2><p>В игре можно приобрести дорогостоящую операцию против крупного вымышленного сервиса.</p><div class="item"><div><b>Проект «Мессенджер-Х»</b><small>Крупный сервис, высокая сложность. Требует мощную инфраструктуру.</small></div></div><div class="big">₽ 25 млн</div><p class="muted">Цена включает условные ресурсы и масштабную кампанию.</p><button class="danger" id="bigProject" onclick="bigBlock()">Запустить проект</button><p class="muted" style="font-size:12px">Это сюжетное игровое событие, не действие в интернете.</p></div>
+ </div></section>
+</main>
+<script src="game.js" defer></script>
+</body></html>
